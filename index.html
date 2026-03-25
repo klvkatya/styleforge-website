@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleForge | Индивидуальный дизайн одежды</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f5;
+            color: hsl(0, 0%, 18%);
+            overflow-x: hidden;
+        }
+        .navbar, .main-content, .footer {
+            position: relative;
+            z-index: 1;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b 0%, #2d3a4b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo i {
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #173057;
+            font-size: 1.8rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #727272;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #000000;
+        }
+        .nav-links a.active {
+            color: #0c0c0c;
+            font-weight: 600;
+        }
+        .btn-nav {
+            background: #25283f;
+            color: rgb(114, 114, 114);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-nav:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        .user-btn {
+            background: #1e293b;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+        .user-btn:hover {
+            background: #000000;
+        }
+        .user-btn i {
+            font-size: 1rem;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 1rem;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .dropdown-content a {
+            color: #334155;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.2s;
+        }
+        .dropdown-content a:hover {
+            background: #f1f5f9;
+            color: #000000;
+        }
+        .user-menu:hover .dropdown-content {
+            display: block;
+        }
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+        .section {
+            display: none;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 3rem 0;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #1e293b 0%, #2c3e50 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e293b;
+            color: #1e293b;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #1e293b;
+            color: white;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        #home .section-title:first-of-type {
+            margin-top: 0;
+        }
+        #home .section-title:not(:first-of-type) {
+            margin-top: 4rem;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .category-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .category-card h3 {
+            padding: 1.2rem 1.2rem 0.5rem;
+            font-size: 1.3rem;
+        }
+        .category-card p {
+            padding: 0 1.2rem 1.2rem;
+            color: #64748b;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .feature i {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        .feature h3 {
+            margin-bottom: 0.5rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-4px);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #f1f5f9;
+        }
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .dashboard-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .notification-list, .orders-list {
+            list-style: none;
+        }
+        .notification-item, .order-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .notification-item:last-child, .order-item:last-child {
+            border-bottom: none;
+        }
+        .notification-title {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .notification-date {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .order-id {
+            font-weight: 600;
+        }
+        .order-status {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
+            background: #e2e8f0;
+            color: #334155;
+        }
+        .order-status.paid {
+            background: #22c55e20;
+            color: #15803d;
+        }
+        .order-status.processing {
+            background: #f59e0b20;
+            color: #b45309;
+        }
+        .order-total {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .invoice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .invoice-item:last-child {
+            border-bottom: none;
+        }
+        .invoice-amount {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .pay-btn {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .pay-btn:hover {
+            background: #000000;
+        }
+        .admin-container {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.2s;
+            border-radius: 2rem 2rem 0 0;
+        }
+        .admin-tab.active {
+            color: #1e293b;
+            background: #f1f5f9;
+            border-bottom: 2px solid #1e293b;
+            margin-bottom: -2px;
+        }
+        .admin-panel {
+            display: none;
+        }
+        .admin-panel.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #334155;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        .moodboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .moodboard-item {
+            background: #f1f5f9;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+        .moodboard-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .contact-info {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+        .contact-details {
+            margin: 2rem 0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            transition: background 0.2s;
+        }
+        .contact-item:hover {
+            background: #f1f5f9;
+        }
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: #eef2ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+        .contact-item .info {
+            flex: 1;
+        }
+        .contact-item .info p:first-child {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .contact-item .info p:last-child {
+            color: #475569;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+        .social-link:hover {
+            background: #1e293b;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .contact-form {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        }
+        .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            background: #1e293b;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-submit:hover {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+        }
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+        .auth-tab.active {
+            color: #1e293b;
+            border-bottom: 2px solid #1e293b;
+            margin-bottom: -2px;
+        }
+        .auth-form {
+            display: none;
+        }
+        .auth-form.active {
+            display: block;
+        }
+        .auth-form h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #334155;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+        }
+        .btn-auth {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1e293b;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-auth:hover {
+            background: #000000;
+        }
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #1e293b;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .contact-grid, .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-brands fa-accusoft"></i>
+                <span>StyleForge</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" data-page="home" class="active">Главная</a>
+                <a href="#" data-page="contact">Связаться</a>
+                <a href="#" data-page="gallery">Галерея</a>
+                <a href="#" data-page="dashboard" id="dashboardLink" style="display: none;">Кабинет</a>
+                <a href="#" data-page="admin" id="adminLink" style="display: none;">Админ-панель</a>
+                <div id="authNavItem">
+                    <a href="#" data-page="auth" class="btn-nav">Вход / Регистрация</a>
+                </div>
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-btn">
+                        <i class="fas fa-user"></i> <span id="userName"></span> <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-content">
+                        <a href="#" id="dashboardDropdownLink">Кабинет</a>
+                        <a href="#" id="adminDropdownLink" style="display: none;">Админ-панель</a>
+                        <a href="#" id="logoutBtn">Выйти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Главная страница -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Создай свою уникальную одежду</h1>
+                    <p>Кастом футболок, худи, сумок и аксессуаров с помощью нашего лучшего мастера в городе. Воплоти свою идею в реальность!</p>
+                    <div class="hero-buttons">
+                        <a href="#" data-page="contact" class="btn-primary">Обсудить дизайн</a>
+                        <a href="#" data-page="gallery" class="btn-outline">Галерея</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">Популярные категории</div>
+            <div class="categories-grid">
+                <div class="category-card" data-page="contact">
+                    <img src="https://avatars.mds.yandex.net/get-mpic/15106342/2a00000197400038def514987bd2fa1ccbd7/orig" alt="Футболки">
+                    <h3> Футболки</h3>
+                    <p>Классические и оверсайз модели</p>
+                </div>
+                <div class="category-card" data-page="contact">
+                    <img src="https://img-edg.joomcdn.net/1d0a5acd1db3a08b985e3b40463a4b0de2cd7c8c_original.jpeg" alt="Худи">
+                    <h3> Худи</h3>
+                    <p>Уютные и стильные худи</p>
+                </div>
+                <div class="category-card" data-page="contact">
+                    <img src="https://i.pinimg.com/736x/47/ba/cc/47bacc3fb44d67ccb394e1b0098d186b.jpg" alt="Спортивные костюмы">
+                    <h3> Сумки</h3>
+                    <p>тканевые, кожаные</p>
+                </div>
+                <div class="category-card" data-page="contact">
+                    <img src="https://i.pinimg.com/736x/de/26/9f/de269f4a686499c57d1b5e4412062936.jpg" alt="Аксессуары">
+                    <h3> Головные уборы</h3>
+                    <p>Кепки, шапки, банданы, панамы</p>
+                </div>
+            </div>
+
+            <div class="section-title">Почему выбирают нас</div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Помощь в подборе одежды</h3>
+                    <p>Помогаем с выбором и покупкой подходящих вещей - по необходимости</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-cube"></i>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Создаём уникальные вещи вместе с вами</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h3>Быстрая доставка</h3>
+                    <p>По всей России за 3-5 дней</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-print"></i>
+                    <h3>Высокое качество</h3>
+                    <p>Ручная, аккуратная работа на ткани, следим за качеством</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница связи -->
+        <div id="contact" class="section">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Создадим уникальный дизайн вместе</h2>
+                <p style="color: #475569; max-width: 700px; margin: 0 auto;">Каждая работа — это результат индивидуального подхода. Расскажите о своей идее, и мы воплотим её в жизнь!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3><i class="fas fa-comment-dots"></i> Свяжитесь со мной</h3>
+                    <p style="color: #475569; margin-bottom: 1.5rem;">Я помогу подобрать материалы, принт, фасон и проконтролирую качество на всех этапах.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="info">
+                                <p>Телефон</p>
+                                <p>+7 (999) 123-45-67</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info">
+                                <p>Email</p>
+                                <p>castom@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info">
+                                <p>Офис</p>
+                                <p>Санкт-Петербург, ул. Энгельса, 23</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                    </div>
+                    <div style="margin-top: 2rem; padding: 1rem; background: #f1f5f9; border-radius: 1rem;">
+                        <p style="font-size: 0.9rem; color: #334155;"><i class="fas fa-lightbulb"></i> <strong>Совет от дизайнера:</strong> Пришлите примеры (фото, ссылки) того, что вам нравится — это поможет точнее понять ваш стиль.</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>📝 Отправить заявку</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Что хотите создать?</label>
+                            <select id="contactType">
+                                <option value="Футболка">Футболка</option>
+                                <option value="Худи">Худи</option>
+                                <option value="Спортивный костюм">Сумка</option>
+                                <option value="Аксессуар">Аксессуар</option>
+                                <option value="Другое">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание идеи *</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Опишите желаемый дизайн, цвета, принт, материалы..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Отправить →</button>
+                        <div class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных. Я свяжусь с вами в течение 24 часов.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Галерея -->
+        <div id="gallery" class="section">
+            <div class="section-title">Моя галерея</div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/4d/b8/76/4db8768035a649879325228ad52404c6.jpg" alt="Фото 1"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/1200x/bd/81/9a/bd819a07deba59318efdc1bf0936d2a7.jpg" alt="Фото 2"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/7b/b7/17/7bb71713506c5faab77265d8a90e608c.jpg" alt="Фото 3"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/1200x/a8/06/e5/a806e573fb6ba8d4074f5ed285cc565b.jpg" alt="Фото 4"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/e9/2c/b8/e92cb84fc902381a4cc3277e6cdd9680.jpg" alt="Фото 5"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/1e/2c/ff/1e2cffbfad85d580a843533e3c1e7d51.jpg" alt="Фото 6"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/1200x/f8/3f/87/f83f87e7f9b03f1b63dd1f5df3e09c3a.jpg" alt="Фото 7"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/9f/fc/55/9ffc55118e0bc8fcf5248ed7f549ea8e.jpg" alt="Фото 8"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/c9/16/6f/c9166f9f2935697af0152990748379b1.jpg" alt="Фото 9"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/1200x/7f/ad/41/7fad41ed07fd6de08ad13a9af9fc5448.jpg" alt="Фото 10"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/56/91/cb/5691cbc25e15ccb8d895003385c05a96.jpg" alt="Фото 11"></div>
+                <div class="gallery-item"><img src="https://i.pinimg.com/736x/28/fe/49/28fe493984168729741941b211b92723.jpg" alt="Фото 12"></div>
+            </div>
+        </div>
+
+        <!-- Кабинет клиента (только для клиентов) -->
+        <div id="dashboard" class="section">
+            <div class="section-title">Личный кабинет</div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bell"></i> Уведомления</h3>
+                    <ul class="notification-list">
+                        <li class="notification-item">
+                            <div class="notification-title">Ваш заказ #1234 отправлен</div>
+                            <div class="notification-date">12 марта 2026</div>
+                        </li>
+                        <li class="notification-item">
+                            <div class="notification-title">Новый дизайн готов к согласованию</div>
+                            <div class="notification-date">10 марта 2026</div>
+                        </li>
+                        <li class="notification-item">
+                            <div class="notification-title">Запрос на уточнение по дизайну</div>
+                            <div class="notification-date">6 марта 2026</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-credit-card"></i> Оплата счетов</h3>
+                    <div class="invoice-item">
+                        <span>Счет № INV-2026-001</span>
+                        <span class="invoice-amount">4 500 ₽</span>
+                        <button class="pay-btn" data-invoice="001">Оплатить</button>
+                    </div>
+                    <div class="invoice-item">
+                        <span>Счет № INV-2026-002</span>
+                        <span class="invoice-amount">7 200 ₽</span>
+                        <button class="pay-btn" data-invoice="002">Оплатить</button>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-box"></i> Мои заказы</h3>
+                    <ul class="orders-list">
+                        <li class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Заказ #1234</span>
+                                <span class="order-status paid">Оплачен</span>
+                            </div>
+                            <div class="order-total">Футболка  | 2 500 ₽</div>
+                        </li>
+                        <li class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Заказ #1235</span>
+                                <span class="order-status processing">В обработке</span>
+                            </div>
+                            <div class="order-total">Худи оверсайз | 4 200 ₽</div>
+                        </li>
+                        <li class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Заказ #1236</span>
+                                <span class="order-status paid">Оплачен</span>
+                            </div>
+                            <div class="order-total">Сумка| 1 800 ₽</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Админ-панель -->
+        <div id="admin" class="section">
+            <div class="admin-container">
+                <div class="admin-tabs" id="adminTabs"></div>
+                <div id="adminPanels"></div>
+            </div>
+        </div>
+
+        <!-- Страница входа/регистрации -->
+        <div id="auth" class="section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Вход</div>
+                    <div class="auth-tab" data-tab="register">Регистрация</div>
+                </div>
+                <div id="login-form" class="auth-form active">
+                    <h2>Вход в аккаунт</h2>
+                    <form id="loginFormElement">
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required placeholder="example@mail.ru">
+                        </div>
+                        <div class="input-group">
+                            <label>Пароль</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn-auth">Войти</button>
+                    </form>
+                </div>
+                <div id="register-form" class="auth-form">
+                    <h2>Регистрация клиента</h2>
+                    <form id="registerFormElement">
+                        <div class="input-group">
+                            <label>Имя</label>
+                            <input type="text" id="regName" required placeholder="Иван Иванов">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required placeholder="example@mail.ru">
+                        </div>
+                        <div class="input-group">
+                            <label>Пароль</label>
+                            <input type="password" id="regPassword" required placeholder="минимум 6 символов">
+                        </div>
+                        <div class="input-group">
+                            <label>Подтвердите пароль</label>
+                            <input type="password" id="regConfirmPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn-auth">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo"><i class="fa-brands fa-accusoft"></i> StyleForge</div>
+                <p>Создай свою уникальную одежду</p>
+            </div>
+            <div class="footer-links">
+                <h4>Сервис</h4>
+                <a href="#" data-page="contact">Связаться</a>
+                <a href="#" data-page="gallery">Галерея работ</a>
+            </div>
+            <div class="footer-links">
+                <h4>О нас</h4>
+                <a href="#">О компании</a>
+                <a href="#">Доставка</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-links">
+                <h4>Соцсети</h4>
+                <a href="#"><i class="fab fa-telegram"></i> Telegram</a>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-vk"></i> VK</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 StyleForge. Все права защищены.</div>
+    </footer>
+
+    <script>
+        // --- Предопределённые сотрудники (email и роль) ---
+        const staffUsers = {
+            'manager@styleforge.ru': 'manager',
+            'master@styleforge.ru': 'master',
+            'storekeeper@styleforge.ru': 'storekeeper',
+            'accountant@styleforge.ru': 'accountant'
+        };
+
+        // --- Данные для админ-панели (демо) ---
+        let orders = [
+            { id: 1, client: "Анна", item: "Футболка с принтом", status: "Новый", amount: 2500 },
+            { id: 2, client: "Иван", item: "Худи оверсайз", status: "В работе", amount: 4200 }
+        ];
+        let products = [
+            { name: "Футболка белая", size: "S", stock: 15 },
+            { name: "Футболка белая", size: "M", stock: 22 },
+            { name: "Худи черное", size: "L", stock: 8 },
+            { name: "Сумка-шоппер", size: "OS", stock: 12 }
+        ];
+        let invoices = [
+            { id: "INV-001", client: "Анна", amount: 2500, date: "2026-03-20", status: "Оплачен" },
+            { id: "INV-002", client: "Иван", amount: 4200, date: "2026-03-22", status: "Ожидает" }
+        ];
+        let projects = {
+            description: "Разработка дизайна футболки с абстракцией",
+            status: "В процессе",
+            moodboard: [
+                "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=150&h=150&fit=crop",
+                "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=150&h=150&fit=crop",
+                "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=150&h=150&fit=crop"
+            ]
+        };
+
+        let currentUser = null;
+        let currentRole = null;
+
+        // --- Функции для отображения админ-панели (только для сотрудников) ---
+        function renderAdminPanel() {
+            if (!currentUser || currentRole === 'client') return;
+            const tabsContainer = document.getElementById('adminTabs');
+            const panelsContainer = document.getElementById('adminPanels');
+            if (!tabsContainer) return;
+
+            let tabs = [];
+            let panels = {};
+
+            if (currentRole === 'manager') {
+                tabs = ['Создание заказа', 'Учёт заказов'];
+                panels = {
+                    'Создание заказа': `
+                        <div class="form-group">
+                            <label>Клиент</label>
+                            <input type="text" id="orderClient" placeholder="Имя клиента">
+                        </div>
+                        <div class="form-group">
+                            <label>Товар</label>
+                            <input type="text" id="orderItem" placeholder="Наименование">
+                        </div>
+                        <div class="form-group">
+                            <label>Сумма (₽)</label>
+                            <input type="number" id="orderAmount" placeholder="0">
+                        </div>
+                        <button class="btn-submit" id="createOrderBtn">Создать заказ</button>
+                    `,
+                    'Учёт заказов': `
+                        <table class="data-table">
+                            <thead><th>ID</th><th>Клиент</th><th>Товар</th><th>Статус</th><th>Сумма</th></thead>
+                            <tbody id="ordersTableBody"></tbody>
+                         </table>
+                    `
+                };
+            } else if (currentRole === 'master') {
+                tabs = ['Карточка проекта', 'Мудборд', 'Карточка проекта (детали)'];
+                panels = {
+                    'Карточка проекта': `
+                        <div class="form-group">
+                            <label>Описание проекта</label>
+                            <textarea id="projectDesc" rows="3">${projects.description}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Статус</label>
+                            <select id="projectStatus">
+                                <option ${projects.status === 'Новый' ? 'selected' : ''}>Новый</option>
+                                <option ${projects.status === 'В процессе' ? 'selected' : ''}>В процессе</option>
+                                <option ${projects.status === 'Готов' ? 'selected' : ''}>Готов</option>
+                            </select>
+                        </div>
+                        <button class="btn-submit" id="updateProjectBtn">Обновить проект</button>
+                    `,
+                    'Мудборд': `
+                        <div class="moodboard-grid" id="moodboardGrid"></div>
+                        <div class="form-group" style="margin-top:1rem">
+                            <input type="text" id="newMoodboardUrl" placeholder="Ссылка на изображение">
+                            <button class="btn-submit" id="addMoodboardBtn" style="margin-top:0.5rem">Добавить</button>
+                        </div>
+                    `,
+                    'Карточка проекта (детали)': `
+                        <div class="dashboard-card">
+                            <h3>Детали проекта</h3>
+                            <p><strong>Описание:</strong> ${projects.description}</p>
+                            <p><strong>Статус:</strong> ${projects.status}</p>
+                            <p><strong>Количество референсов:</strong> ${projects.moodboard.length}</p>
+                        </div>
+                    `
+                };
+            } else if (currentRole === 'storekeeper') {
+                tabs = ['Учёт наличия товаров'];
+                panels = {
+                    'Учёт наличия товаров': `
+                        <table class="data-table">
+                            <thead><th>Товар</th><th>Размер</th><th>Остаток</th><th>Действие</th></thead>
+                            <tbody id="stockTableBody"></tbody>
+                        </table>
+                        <div class="form-group" style="margin-top:1rem">
+                            <input type="text" id="newProductName" placeholder="Название товара">
+                            <input type="text" id="newProductSize" placeholder="Размер">
+                            <input type="number" id="newProductStock" placeholder="Количество">
+                            <button class="btn-submit" id="addProductBtn">Добавить товар</button>
+                        </div>
+                    `
+                };
+            } else if (currentRole === 'accountant') {
+                tabs = ['Счета', 'Накладные'];
+                panels = {
+                    'Счета': `
+                        <table class="data-table">
+                            <thead><th>№ счета</th><th>Клиент</th><th>Сумма</th><th>Дата</th><th>Статус</th></thead>
+                            <tbody id="invoicesTableBody"></tbody>
+                        </table>
+                    `,
+                    'Накладные': `
+                        <table class="data-table">
+                            <thead><th>№ накладной</th><th>Клиент</th><th>Сумма</th><th>Дата</th></thead>
+                            <tbody id="waybillsTableBody"></tbody>
+                        </table>
+                    `
+                };
+            }
+
+            tabsContainer.innerHTML = '';
+            panelsContainer.innerHTML = '';
+            tabs.forEach((tab, idx) => {
+                const tabBtn = document.createElement('div');
+                tabBtn.className = `admin-tab ${idx === 0 ? 'active' : ''}`;
+                tabBtn.textContent = tab;
+                tabBtn.dataset.tab = tab;
+                tabBtn.addEventListener('click', () => {
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    tabBtn.classList.add('active');
+                    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+                    document.getElementById(`panel-${tab.replace(/\s/g, '')}`).classList.add('active');
+                });
+                tabsContainer.appendChild(tabBtn);
+
+                const panelDiv = document.createElement('div');
+                panelDiv.className = `admin-panel ${idx === 0 ? 'active' : ''}`;
+                panelDiv.id = `panel-${tab.replace(/\s/g, '')}`;
+                panelDiv.innerHTML = panels[tab];
+                panelsContainer.appendChild(panelDiv);
+            });
+
+            // Заполнение динамических данных
+            if (currentRole === 'manager') {
+                document.getElementById('createOrderBtn')?.addEventListener('click', () => {
+                    const client = document.getElementById('orderClient').value;
+                    const item = document.getElementById('orderItem').value;
+                    const amount = document.getElementById('orderAmount').value;
+                    if (client && item && amount) {
+                        orders.push({ id: orders.length+1, client, item, status: "Новый", amount: parseInt(amount) });
+                        updateOrdersTable();
+                        alert('Заказ создан');
+                        document.getElementById('orderClient').value = '';
+                        document.getElementById('orderItem').value = '';
+                        document.getElementById('orderAmount').value = '';
+                    } else alert('Заполните все поля');
+                });
+                updateOrdersTable();
+            } else if (currentRole === 'master') {
+                document.getElementById('updateProjectBtn')?.addEventListener('click', () => {
+                    projects.description = document.getElementById('projectDesc').value;
+                    projects.status = document.getElementById('projectStatus').value;
+                    alert('Проект обновлён');
+                });
+                updateMoodboard();
+                document.getElementById('addMoodboardBtn')?.addEventListener('click', () => {
+                    const url = document.getElementById('newMoodboardUrl').value;
+                    if (url) {
+                        projects.moodboard.push(url);
+                        updateMoodboard();
+                        document.getElementById('newMoodboardUrl').value = '';
+                    } else alert('Введите URL изображения');
+                });
+            } else if (currentRole === 'storekeeper') {
+                updateStockTable();
+                document.getElementById('addProductBtn')?.addEventListener('click', () => {
+                    const name = document.getElementById('newProductName').value;
+                    const size = document.getElementById('newProductSize').value;
+                    const stock = document.getElementById('newProductStock').value;
+                    if (name && size && stock) {
+                        products.push({ name, size, stock: parseInt(stock) });
+                        updateStockTable();
+                        document.getElementById('newProductName').value = '';
+                        document.getElementById('newProductSize').value = '';
+                        document.getElementById('newProductStock').value = '';
+                    } else alert('Заполните все поля');
+                });
+            } else if (currentRole === 'accountant') {
+                updateInvoicesTable();
+                updateWaybillsTable();
+            }
+        }
+
+        function updateOrdersTable() {
+            const tbody = document.getElementById('ordersTableBody');
+            if (tbody) tbody.innerHTML = orders.map(o => ` 
+                <tr><td>${o.id}</td><td>${o.client}</td><td>${o.item}</td><td>${o.status}</td><td>${o.amount} ₽</td></tr>
+            `).join('');
+        }
+        function updateMoodboard() {
+            const grid = document.getElementById('moodboardGrid');
+            if (grid) grid.innerHTML = projects.moodboard.map(url => `<div class="moodboard-item"><img src="${url}" alt="ref"></div>`).join('');
+        }
+        function updateStockTable() {
+            const tbody = document.getElementById('stockTableBody');
+            if (tbody) tbody.innerHTML = products.map((p, idx) => `
+                <tr>
+                    <td>${p.name}</td>
+                    <td>${p.size}</td>
+                    <td>${p.stock}</td>
+                    <td><button class="pay-btn" data-idx="${idx}" data-action="remove">Удалить</button></td>
+                </tr>
+            `).join('');
+            document.querySelectorAll('[data-action="remove"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = btn.dataset.idx;
+                    products.splice(idx, 1);
+                    updateStockTable();
+                });
+            });
+        }
+        function updateInvoicesTable() {
+            const tbody = document.getElementById('invoicesTableBody');
+            if (tbody) tbody.innerHTML = invoices.map(i => `
+                <tr><td>${i.id}</td><td>${i.client}</td><td>${i.amount} ₽</td><td>${i.date}</td><td>${i.status}</td></tr>
+            `).join('');
+        }
+        function updateWaybillsTable() {
+            const tbody = document.getElementById('waybillsTableBody');
+            if (tbody) tbody.innerHTML = invoices.map(i => `
+                <tr><td>WB-${i.id}</td><td>${i.client}</td><td>${i.amount} ₽</td><td>${i.date}</td></tr>
+            `).join('');
+        }
+
+        // --- Управление авторизацией ---
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('authNavItem').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'inline-block';
+                document.getElementById('userName').textContent = currentUser.name;
+                
+                // Показываем ссылки в зависимости от роли
+                if (currentRole === 'client') {
+                    document.getElementById('dashboardLink').style.display = 'inline-block';
+                    document.getElementById('dashboardDropdownLink').style.display = 'block';
+                    document.getElementById('adminLink').style.display = 'none';
+                    document.getElementById('adminDropdownLink').style.display = 'none';
+                } else {
+                    document.getElementById('dashboardLink').style.display = 'none';
+                    document.getElementById('dashboardDropdownLink').style.display = 'none';
+                    document.getElementById('adminLink').style.display = 'inline-block';
+                    document.getElementById('adminDropdownLink').style.display = 'block';
+                }
+            } else {
+                document.getElementById('authNavItem').style.display = 'inline-block';
+                document.getElementById('userMenu').style.display = 'none';
+                document.getElementById('dashboardLink').style.display = 'none';
+                document.getElementById('dashboardDropdownLink').style.display = 'none';
+                document.getElementById('adminLink').style.display = 'none';
+                document.getElementById('adminDropdownLink').style.display = 'none';
+            }
+        }
+
+        function login(email, password, name = null, role = 'client') {
+            if (email && password) {
+                currentUser = { email: email, name: name || email.split('@')[0], role: role };
+                currentRole = role;
+                sessionStorage.setItem('user', JSON.stringify(currentUser));
+                updateAuthUI();
+                return true;
+            }
+            return false;
+        }
+
+        function logout() {
+            currentUser = null;
+            currentRole = null;
+            sessionStorage.removeItem('user');
+            updateAuthUI();
+            navigateTo('home');
+        }
+
+        const savedUser = sessionStorage.getItem('user');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+            currentRole = currentUser.role;
+            updateAuthUI();
+        } else {
+            updateAuthUI();
+        }
+
+        function navigateTo(pageId) {
+            // Запрещаем доступ к кабинету для сотрудников
+            if (pageId === 'dashboard' && currentRole && currentRole !== 'client') {
+                alert('Личный кабинет доступен только клиентам.');
+                return;
+            }
+            // Запрещаем доступ к админке для клиентов
+            if (pageId === 'admin' && currentRole === 'client') {
+                alert('Доступ запрещён. Вы вошли как клиент.');
+                return;
+            }
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-links a[data-page]').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            if (pageId === 'admin' && currentUser && currentRole !== 'client') {
+                renderAdminPanel();
+            }
+        }
+
+        document.querySelectorAll('[data-page]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = el.dataset.page;
+                if (pageId) navigateTo(pageId);
+            });
+        });
+
+        document.getElementById('dashboardLink')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('dashboard'); });
+        document.getElementById('dashboardDropdownLink')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('dashboard'); });
+        document.getElementById('adminLink')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('admin'); });
+        document.getElementById('adminDropdownLink')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('admin'); });
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => { e.preventDefault(); logout(); });
+
+        // --- Форма связи ---
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            if (name && email && message) {
+                alert(`Спасибо, ${name}! Ваша заявка отправлена.`);
+                document.getElementById('contactForm').reset();
+            } else alert('Заполните все поля');
+        });
+
+        // --- Вход/регистрация ---
+        const loginTab = document.querySelector('[data-tab="login"]');
+        const registerTab = document.querySelector('[data-tab="register"]');
+        const loginFormDiv = document.getElementById('login-form');
+        const registerFormDiv = document.getElementById('register-form');
+
+        if (loginTab && registerTab) {
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginFormDiv.classList.add('active');
+                registerFormDiv.classList.remove('active');
+            });
+            registerTab.addEventListener('click', () => {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerFormDiv.classList.add('active');
+                loginFormDiv.classList.remove('active');
+            });
+        }
+
+        document.getElementById('loginFormElement')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            if (email && password) {
+                let role = 'client';
+                let staffRole = staffUsers[email];
+                if (staffRole) {
+                    role = staffRole;
+                }
+                // Если пользователь уже зарегистрирован, используем его роль
+                const stored = sessionStorage.getItem('user');
+                if (stored) {
+                    const user = JSON.parse(stored);
+                    if (user.email === email) {
+                        role = user.role;
+                    }
+                }
+                if (login(email, password, email.split('@')[0], role)) {
+                    alert(`Добро пожаловать, ${currentUser.name}!`);
+                    if (role === 'client') {
+                        navigateTo('dashboard');
+                    } else {
+                        navigateTo('admin');
+                    }
+                } else {
+                    alert('Ошибка входа');
+                }
+            } else {
+                alert('Заполните все поля');
+            }
+        });
+
+        document.getElementById('registerFormElement')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+            if (name && email && password && confirm) {
+                if (password !== confirm) { alert('Пароли не совпадают'); return; }
+                if (password.length < 6) { alert('Пароль минимум 6 символов'); return; }
+                const role = 'client';
+                if (login(email, password, name, role)) {
+                    alert(`Регистрация успешна! Добро пожаловать, ${name}!`);
+                    navigateTo('dashboard');
+                } else {
+                    alert('Ошибка регистрации');
+                }
+            } else {
+                alert('Заполните все поля');
+            }
+        });
+
+        // --- Оплата счетов в кабинете ---
+        document.querySelectorAll('.pay-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const invoice = btn.dataset.invoice;
+                alert(`Счет № INV-2026-${invoice} успешно оплачен (демо-режим).`);
+                btn.textContent = 'Оплачено';
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            });
+        });
+    </script>
+</body>
+</html>
